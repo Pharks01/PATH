@@ -1,0 +1,1611 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>The Pan-African Traceability Hub: Unlocking Africa&#39;s Premium Agricultural Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#2D5016',
+                        'accent': '#8B4513',
+                        'earth': '#8B7355',
+                        'warm': '#F5F1EB',
+                        'sage': '#9CAF88',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #2D5016 0%, #8B4513 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #2D5016 0%, #8B4513 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .toc-fixed {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            width: 280px;
+            max-height: calc(100vh - 4rem);
+            overflow-y: auto;
+            z-index: 50;
+        }
+        .main-content {
+            margin-left: 320px;
+            max-width: calc(100% - 360px);
+        }
+        @media (max-width: 1280px) {
+            .toc-fixed {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            .main-content {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            .hero-gradient h1 {
+                font-size: 2.25rem;
+                line-height: 2.5rem;
+            }
+            .hero-gradient p.text-lg {
+                font-size: 1.125rem;
+                line-height: 1.75rem;
+            }
+            .hero-gradient img {
+                height: auto;
+                max-height: 16rem;
+            }
+            section#executive-summary .grid, section#market-opportunity .grid, section#solution .grid, section#technology-approach .grid, section#business-model .grid, section#go-to-market .grid, section#verification-trust .grid, section#inclusion-impact .grid, section#risk-analysis .grid, section#financial-projections .grid {
+                grid-template-columns: 1fr;
+            }
+            section#market-opportunity .grid .relative.h-64, section#solution .grid .relative.h-64 {
+                height: auto;
+            }
+        }
+        .citation-link {
+            color: #8B4513;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .citation-link:hover {
+            color: #2D5016;
+        }
+        
+        /* Mermaid Chart Styling */
+        .mermaid-container {
+            display: flex;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 800px;
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .mermaid-container {
+                padding: 30px;
+            }
+        }
+
+        .mermaid-container .mermaid {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            cursor: grab;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .mermaid-container .mermaid svg {
+            max-width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mermaid-container .mermaid:active {
+            cursor: grabbing;
+        }
+
+        .mermaid-container.zoomed .mermaid {
+            height: 100%;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .mermaid-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid-control-btn {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-size: 14px;
+            min-width: 36px;
+            height: 36px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mermaid-control-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .mermaid-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Enhanced node styling with better contrast for different colors */
+        .mermaid .node rect,
+        .mermaid .node circle,
+        .mermaid .node polygon {
+            stroke-width: 2px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+        
+        /* Text styling with high contrast for all background colors */
+        .mermaid .node .label,
+        .mermaid .nodeLabel,
+        .mermaid .label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            fill: #1f2937 !important;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Ensure text is readable on all background colors */
+        .mermaid .node[style*="fill:#2D5016"] .label,
+        .mermaid .node[style*="fill:#8B4513"] .label,
+        .mermaid .node[style*="fill:#4A90E2"] .label {
+            fill: #ffffff !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .mermaid .node[style*="fill:#9CAF88"] .label,
+        .mermaid .node[style*="fill:#8B7355"] .label {
+            fill: #1f2937 !important;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Edge and arrow styling */
+        .mermaid .edgePath .path {
+            stroke-width: 2px;
+            stroke: #4b5563;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+        }
+        
+        .mermaid .arrowheadPath {
+            fill: #4b5563;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+        }
+        
+        /* Edge labels */
+        .mermaid .edgeLabel {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+  <base target="_blank">
+</head>
+
+  <body class="bg-warm font-sans text-gray-800">
+    <!-- Fixed Table of Contents -->
+    <div class="toc-fixed bg-white/95 backdrop-blur-sm rounded-lg shadow-lg p-6 border border-sage/20">
+      <h3 class="font-serif font-bold text-lg text-primary mb-4">Contents</h3>
+      <nav class="space-y-2 text-sm">
+        <a href="#executive-summary" class="block py-1 text-gray-700 hover:text-primary transition-colors">Executive Summary</a>
+        <a href="#market-opportunity" class="block py-1 text-gray-700 hover:text-primary transition-colors">Market Opportunity</a>
+        <a href="#solution" class="block py-1 text-gray-700 hover:text-primary transition-colors">The Solution</a>
+        <a href="#technology-approach" class="block py-1 text-gray-700 hover:text-primary transition-colors">Technology Approach</a>
+        <a href="#business-model" class="block py-1 text-gray-700 hover:text-primary transition-colors">Business Model</a>
+        <a href="#go-to-market" class="block py-1 text-gray-700 hover:text-primary transition-colors">Go-to-Market Strategy</a>
+        <a href="#verification-trust" class="block py-1 text-gray-700 hover:text-primary transition-colors">Verification &amp; Trust</a>
+        <a href="#inclusion-impact" class="block py-1 text-gray-700 hover:text-primary transition-colors">Inclusion &amp; Impact</a>
+        <a href="#risk-analysis" class="block py-1 text-gray-700 hover:text-primary transition-colors">Risk Analysis</a>
+        <a href="#financial-projections" class="block py-1 text-gray-700 hover:text-primary transition-colors">Financial Projections</a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden">
+        <div class="hero-gradient text-white">
+          <div class="container mx-auto px-4 md:px-8 py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div>
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                  <em class="italic">The Pan-African Traceability Hub</em>
+                </h1>
+                <p class="text-lg md:text-xl mb-8 text-white/90 leading-relaxed">
+                  Unlocking Africa&#39;s premium agricultural future through inclusive, blockchain-powered traceability
+                </p>
+                <div class="flex flex-wrap gap-4 text-sm">
+                  <span class="bg-white/20 px-4 py-2 rounded-full">$1T Market Opportunity</span>
+                  <span class="bg-white/20 px-4 py-2 rounded-full">60% of World&#39;s Arable Land</span>
+                  <span class="bg-white/20 px-4 py-2 rounded-full">€2.75B at Risk</span>
+                </div>
+              </div>
+              <div class="relative">
+                <img src="https://kimi-web-img.moonshot.cn/img/assets.zyrosite.com/cc43e7e935212d55804b88c7949f05a31962f2ed.png" alt="African farmer using smartphone for agricultural traceability" class="rounded-lg shadow-2xl w-full h-80 object-cover" size="large" aspect="wide" style="photo" query="African farmer smartphone agriculture" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-lg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-4xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-8">Executive Summary</h2>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+              <div class="bg-sage/10 p-6 rounded-lg">
+                <h3 class="font-serif text-xl font-bold text-primary mb-3">The Opportunity</h3>
+                <p class="text-gray-700">A $1 trillion market for sustainable agricultural products by 2030, with Africa holding 60% of world&#39;s uncultivated arable land.</p>
+              </div>
+              <div class="bg-accent/10 p-6 rounded-lg">
+                <h3 class="font-serif text-xl font-bold text-accent mb-3">The Problem</h3>
+                <p class="text-gray-700">New EU regulations like EUDR require farm-level traceability, threatening €2.75 billion in African exports.</p>
+              </div>
+              <div class="bg-earth/10 p-6 rounded-lg">
+                <h3 class="font-serif text-xl font-bold text-earth mb-3">The Solution</h3>
+                <p class="text-gray-700">PATH&#39;s inclusive platform combines blockchain verification with hyperlocal networks to create digital passports for agricultural products.</p>
+              </div>
+            </div>
+
+            <div class="bg-warm border-l-4 border-primary p-8 rounded-r-lg">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-4">The Ask</h3>
+              <p class="text-lg text-gray-700 mb-4">
+                We are seeking <strong class="text-primary">$15-25 million</strong> in initial investment to fund a strategic three-phase rollout, starting with a pilot in Nigeria and expanding across key African markets.
+              </p>
+              <p class="text-gray-600">
+                This funding will build the core technology platform, establish operational headquarters, and execute our go-to-market strategy targeting Development Finance Institutions, impact investors, and strategic corporate partners.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Market Opportunity -->
+      <section id="market-opportunity" class="py-16 bg-sage/5">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">The Market Opportunity: Global Pull Meets African Supply</h2>
+
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-accent mb-6">Global Market Trends</h3>
+                <div class="space-y-6">
+                  <div>
+                    <h4 class="font-semibold text-lg mb-2">Rising Consumer Demand</h4>
+                    <p class="text-gray-700">Sustainable and ethical products consistently outperform conventional counterparts, with Europe&#39;s organic market exceeding <a href="#citation-113" class="citation-link">€45 billion annually</a>.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-lg mb-2">Premium Market Growth</h4>
+                    <p class="text-gray-700">North America&#39;s organic and natural products market valued at over <a href="#citation-113" class="citation-link">$200 billion</a> and continues to expand.</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-accent mb-6">Regulatory Triggers</h3>
+                <div class="space-y-6">
+                  <div>
+                    <h4 class="font-semibold text-lg mb-2">EU Deforestation Regulation</h4>
+                    <p class="text-gray-700">Mandatory farm-level traceability for <a href="#citation-149" class="citation-link">seven key commodities</a> by end of 2025, with penalties up to 4% of EU turnover.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-lg mb-2">CSDDD Requirements</h4>
+                    <p class="text-gray-700">Corporate Sustainability Due Diligence Directive mandates supply chain transparency and human rights verification.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-8">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">Africa&#39;s Competitive Advantage</h3>
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-primary mb-2">60%</div>
+                  <p class="text-gray-700">of world&#39;s uncultivated arable land</p>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-primary mb-2">95%</div>
+                  <p class="text-gray-700">of farmers are smallholders driving production</p>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-primary mb-2">€2.75B</div>
+                  <p class="text-gray-700">in exports at risk without traceability</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Solution -->
+      <section id="solution" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">The Solution: The Pan-African Traceability Hub (PATH)</h2>
+
+            <div class="mb-12">
+              <div class="bg-warm p-8 rounded-lg mb-8">
+                <h3 class="font-serif text-2xl font-bold text-primary mb-4">Vision &amp; Mission</h3>
+                <p class="text-lg text-gray-700 mb-4">
+                  <strong>Vision:</strong> To position Africa as the world&#39;s leading supplier of premium, sustainable, and traceable agricultural products.
+                </p>
+                <p class="text-lg text-gray-700">
+                  <strong>Mission:</strong> To build the foundational digital infrastructure that bridges the trust gap between African farmers and premium buyers through inclusive, scalable, and affordable traceability.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+              <div class="bg-sage/10 p-6 rounded-lg">
+                <div class="text-primary text-3xl mb-4"><i class="fas fa-database"></i></div>
+                <h3 class="font-serif text-xl font-bold text-primary mb-3">Traceability Hub</h3>
+                <p class="text-gray-700">Cloud-based platform with blockchain-backed immutable records serving as the single source of truth for supply chain data.</p>
+              </div>
+              <div class="bg-accent/10 p-6 rounded-lg">
+                <div class="text-accent text-3xl mb-4"><i class="fas fa-network-wired"></i></div>
+                <h3 class="font-serif text-xl font-bold text-accent mb-3">Hyperlocal Network</h3>
+                <p class="text-gray-700">Decentralized network of local agents using offline-first mobile apps for on-the-ground data collection and verification.</p>
+              </div>
+              <div class="bg-earth/10 p-6 rounded-lg">
+                <div class="text-earth text-3xl mb-4"><i class="fas fa-qrcode"></i></div>
+                <h3 class="font-serif text-xl font-bold text-earth mb-3">Buyer Interface</h3>
+                <p class="text-gray-700">QR code-enabled transparency providing instant access to verified product journeys and compliance data.</p>
+              </div>
+            </div>
+
+            <!-- Process Flow Chart -->
+            <div class="bg-sage/5 p-8 rounded-lg mb-8">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">How It Works: From Farm to Fork</h3>
+              <div class="mermaid-container">
+                <div class="mermaid-controls">
+                  <button class="mermaid-control-btn zoom-in" title="放大">
+                    <i class="fas fa-search-plus"></i>
+                  </button>
+                  <button class="mermaid-control-btn zoom-out" title="缩小">
+                    <i class="fas fa-search-minus"></i>
+                  </button>
+                  <button class="mermaid-control-btn reset-zoom" title="重置">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                  </button>
+                  <button class="mermaid-control-btn fullscreen" title="全屏查看">
+                    <i class="fas fa-expand"></i>
+                  </button>
+                </div>
+                <div class="mermaid">
+                  graph TD
+                  A[&#34;👨‍🌾 Farmer Onboarding
+                  <br/>Digital Identity Creation&#34;] --&gt; B[&#34;📱 Offline Data Capture
+                  <br/>Local Verification Agents&#34;]
+                  B --&gt; C[&#34;🔗 Data Upload
+                  <br/>Blockchain Verification&#34;]
+                  C --&gt; D[&#34;🏷️ QR Code Generation
+                  <br/>Product Linkage&#34;]
+                  D --&gt; E[&#34;💼 Buyer Access
+                  <br/>Compliance Verification&#34;]
+
+                  style A fill:#2D5016,stroke:#1a2f0a,stroke-width:3px,color:#ffffff
+                  style B fill:#8B4513,stroke:#5a2e0d,stroke-width:3px,color:#ffffff
+                  style C fill:#4A90E2,stroke:#2a5a9a,stroke-width:3px,color:#ffffff
+                  style D fill:#9CAF88,stroke:#7a8f6a,stroke-width:3px,color:#1f2937
+                  style E fill:#8B7355,stroke:#6b5a42,stroke-width:3px,color:#ffffff
+                </div>
+              </div>
+              <div class="mt-4 text-sm text-gray-600 text-center">
+                <p><i class="fas fa-info-circle mr-1"></i> Drag to pan • Use controls or mouse wheel to zoom • Mobile: touch and pinch to zoom</p>
+              </div>
+            </div>
+
+            <div class="bg-white border border-sage/20 rounded-lg overflow-hidden">
+              <table class="w-full">
+                <thead class="bg-sage/10">
+                  <tr>
+                    <th class="px-6 py-4 text-left font-serif font-bold text-primary">Step</th>
+                    <th class="px-6 py-4 text-left font-serif font-bold text-primary">Action</th>
+                    <th class="px-6 py-4 text-left font-serif font-bold text-primary">Key Activities</th>
+                    <th class="px-6 py-4 text-left font-serif font-bold text-primary">Technology Used</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-sage/10">
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">1</td>
+                    <td class="px-6 py-4 font-semibold">Farmer Onboarding</td>
+                    <td class="px-6 py-4">Local agents register farmers, collect basic data, and create a unique digital ID</td>
+                    <td class="px-6 py-4">Offline-first mobile app, GPS, biometric capture</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">2</td>
+                    <td class="px-6 py-4 font-semibold">Offline Data Capture</td>
+                    <td class="px-6 py-4">Agents visit farms to map plots with GPS, record farming practices, and capture harvest data</td>
+                    <td class="px-6 py-4">Offline-first mobile app, GPS, photo capture</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">3</td>
+                    <td class="px-6 py-4 font-semibold">Data Upload &amp; Verification</td>
+                    <td class="px-6 py-4">Data is synced to the central hub when connectivity is available and recorded on the blockchain</td>
+                    <td class="px-6 py-4">Mobile data/Wi-Fi, private blockchain</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">4</td>
+                    <td class="px-6 py-4 font-semibold">QR Code Generation</td>
+                    <td class="px-6 py-4">A unique QR code is generated for each batch, linking the physical product to its digital record</td>
+                    <td class="px-6 py-4">QR code generator, secure labeling system</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">5</td>
+                    <td class="px-6 py-4 font-semibold">Buyer Access</td>
+                    <td class="px-6 py-4">Buyers scan the QR code to access a dashboard with the product&#39;s verified journey and compliance data</td>
+                    <td class="px-6 py-4">Standard smartphone camera, web-based buyer portal</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technology Approach -->
+      <section id="technology-approach" class="py-16 bg-sage/5">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">Technology Approach: Inclusive, Offline-First, and Scalable</h2>
+
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-accent mb-6">Core Technology Stack</h3>
+                <div class="space-y-6">
+                  <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h4 class="font-semibold text-lg mb-3 text-primary"><i class="fas fa-link mr-2"></i>Blockchain Infrastructure</h4>
+                    <p class="text-gray-700">Private, permissioned blockchain using <a href="#citation-86" class="citation-link">Hyperledger Fabric</a> for immutable record-keeping and trust.</p>
+                  </div>
+                  <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h4 class="font-semibold text-lg mb-3 text-primary"><i class="fas fa-mobile-alt mr-2"></i>Offline-First Mobile Apps</h4>
+                    <p class="text-gray-700">Lightweight Android applications enabling data collection without internet connectivity, syncing when connections are available.</p>
+                  </div>
+                  <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h4 class="font-semibold text-lg mb-3 text-primary"><i class="fas fa-tags mr-2"></i>QR Codes &amp; NFC</h4>
+                    <p class="text-gray-700">Low-cost, scalable product tagging using <a href="#citation-87" class="citation-link">QR codes and NFC technology</a> for physical-digital linkage.</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-accent mb-6">Inclusive Access Features</h3>
+                <div class="space-y-6">
+                  <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h4 class="font-semibold text-lg mb-3 text-primary"><i class="fas fa-signal mr-2"></i>Low-Bandwidth Design</h4>
+                    <p class="text-gray-700">Optimized for unreliable connectivity using offline-first architecture and intelligent data synchronization.</p>
+                  </div>
+                  <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h4 class="font-semibold text-lg mb-3 text-primary"><i class="fas fa-phone mr-2"></i>Feature Phone Support</h4>
+                    <p class="text-gray-700">USSD and SMS-based interfaces ensuring accessibility for farmers with basic mobile devices.</p>
+                  </div>
+                  <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h4 class="font-semibold text-lg mb-3 text-primary"><i class="fas fa-users mr-2"></i>Community-Based Models</h4>
+                    <p class="text-gray-700">Hyperlocal verification networks leveraging community agents for trust and accessibility.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-8">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">Building on Best-in-Class Initiatives</h3>
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center p-4">
+                  <div class="text-primary text-2xl mb-3"><i class="fas fa-coffee"></i></div>
+                  <h4 class="font-semibold mb-2">Ethiopia&#39;s ECTMS</h4>
+                  <p class="text-gray-700 text-sm">National coffee traceability system providing <a href="#citation-142" class="citation-link">government-led compliance model</a>
+                  </p>
+                </div>
+                <div class="text-center p-4">
+                  <div class="text-primary text-2xl mb-3"><i class="fas fa-leaf"></i></div>
+                  <h4 class="font-semibold mb-2">TraceX Platform</h4>
+                  <p class="text-gray-700 text-sm">Private sector traceability solutions for <a href="#citation-134" class="citation-link">East African tea sector</a>
+                  </p>
+                </div>
+                <div class="text-center p-4">
+                  <div class="text-primary text-2xl mb-3"><i class="fas fa-code"></i></div>
+                  <h4 class="font-semibold mb-2">Open-Source Solutions</h4>
+                  <p class="text-gray-700 text-sm">Leveraging INATrace and other <a href="#citation-86" class="citation-link">open-source frameworks</a> for interoperability</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Business Model -->
+      <section id="business-model" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">Business Model and Revenue Streams</h2>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+              <div class="bg-sage/10 p-6 rounded-lg">
+                <h3 class="font-serif text-xl font-bold text-primary mb-4">
+                  <i class="fas fa-dollar-sign mr-2"></i>SceneManager Fee
+                </h3>
+                <p class="text-gray-700 mb-4">Per-product traceability fee paid by exporters/aggregators for each batch registered on the platform.</p>
+                <div class="text-sm text-gray-600">
+                  <strong>Tiered pricing:</strong> Based on traceability level and value chain complexity
+                </div>
+              </div>
+              <div class="bg-accent/10 p-6 rounded-lg">
+                <h3 class="font-serif text-xl font-bold text-accent mb-4">
+                  <i class="fas fa-certificate mr-2"></i>Certification Support
+                </h3>
+                <p class="text-gray-700 mb-4">Fees for linking farmers to certification schemes and providing audit support through verified data.</p>
+                <div class="text-sm text-gray-600">
+                  <strong>Value proposition:</strong> Reduced audit costs and streamlined certification
+                </div>
+              </div>
+              <div class="bg-earth/10 p-6 rounded-lg">
+                <h3 class="font-serif text-xl font-bold text-earth mb-4">
+                  <i class="fas fa-chart-line mr-2"></i>Premium Buyer Services
+                </h3>
+                <p class="text-gray-700 mb-4">Subscription-based access to advanced analytics, supply chain management, and ESG reporting.</p>
+                <div class="text-sm text-gray-600">
+                  <strong>Tiers:</strong> Basic compliance dashboard to advanced predictive analytics
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-warm rounded-lg p-8 mb-12">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">Unit Economics and Scalability</h3>
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-accent mb-2">$10-15</div>
+                  <div class="text-sm text-gray-600">Cost per farmer onboarding</div>
+                  <div class="text-xs text-gray-500 mt-1">One-time investment</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-primary mb-2">$15-25</div>
+                  <div class="text-sm text-gray-600">Revenue per ton traced</div>
+                  <div class="text-xs text-gray-500 mt-1">Recurring revenue stream</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-earth mb-2">60-70%</div>
+                  <div class="text-sm text-gray-600">Target gross margin</div>
+                  <div class="text-xs text-gray-500 mt-1">Improving with scale</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-primary/5 border border-primary/20 rounded-lg p-8">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-4">Organizational Structure</h3>
+              <div class="flex items-start space-x-4">
+                <div class="text-primary text-2xl mt-1"><i class="fas fa-balance-scale"></i></div>
+                <div>
+                  <h4 class="font-semibold text-lg mb-2">For-Profit Social Enterprise</h4>
+                  <p class="text-gray-700 mb-3">
+                    PATH is structured as a for-profit social enterprise, balancing financial returns with social impact. This hybrid model allows us to attract investment for rapid scaling while maintaining our social mission.
+                  </p>
+                  <p class="text-sm text-gray-600">
+                    Our dual bottom line approach measures both financial performance and impact on smallholder farmer livelihoods, ensuring sustainable growth while creating meaningful social change.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Go-to-Market Strategy -->
+      <section id="go-to-market" class="py-16 bg-sage/5">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">Go-to-Market Strategy: A Phased Approach to Continental Scale</h2>
+
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-12">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">Phased Rollout Strategy</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-sage/10">
+                    <tr>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Phase</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Timeline</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Key Markets</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Target Crops</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Strategic Focus</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-sage/10">
+                    <tr>
+                      <td class="px-6 py-4 font-semibold">Phase 1</td>
+                      <td class="px-6 py-4">Months 1-24</td>
+                      <td class="px-6 py-4">Nigeria</td>
+                      <td class="px-6 py-4">Cocoa, Cashew, Shea, Hibiscus, Ginger</td>
+                      <td class="px-6 py-4">Entry Wedge &amp; Proof of Concept</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 font-semibold">Phase 2</td>
+                      <td class="px-6 py-4">Months 25-48</td>
+                      <td class="px-6 py-4">Ghana, Côte d&#39;Ivoire, Kenya, Tanzania</td>
+                      <td class="px-6 py-4">Coffee, Tea, Cotton + Phase 1 crops</td>
+                      <td class="px-6 py-4">Regional Expansion &amp; Scale</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 font-semibold">Phase 3</td>
+                      <td class="px-6 py-4">Months 49-72</td>
+                      <td class="px-6 py-4">Pan-African</td>
+                      <td class="px-6 py-4">All Major Export Crops</td>
+                      <td class="px-6 py-4">Continental Scale &amp; Network Effects</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-primary mb-4">Phase 1: Nigerian Entry Wedge</h3>
+                <div class="space-y-3 text-sm">
+                  <div><strong>Focus:</strong> 5 high-value crops</div>
+                  <div><strong>Target:</strong> 10,000 farmers</div>
+                  <div><strong>Goal:</strong> Validate technology and business model</div>
+                  <div class="mt-3 p-3 bg-sage/10 rounded">
+                    <strong>Key buyers:</strong> European specialty food processors
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-accent mb-4">Phase 2: Regional Expansion</h3>
+                <div class="space-y-3 text-sm">
+                  <div><strong>Markets:</strong> West &amp; East Africa</div>
+                  <div><strong>Addition:</strong> Coffee, Tea, Cotton</div>
+                  <div><strong>Goal:</strong> Achieve regional scale</div>
+                  <div class="mt-3 p-3 bg-accent/10 rounded">
+                    <strong>Leverage:</strong> Operational blueprints from Nigeria
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-earth mb-4">Phase 3: Continental Scale</h3>
+                <div class="space-y-3 text-sm">
+                  <div><strong>Scope:</strong> Pan-African network</div>
+                  <div><strong>Integration:</strong> Commodity exchanges</div>
+                  <div><strong>Goal:</strong> Network effects and interoperability</div>
+                  <div class="mt-3 p-3 bg-earth/10 rounded">
+                    <strong>Vision:</strong> De facto standard for African agriculture
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verification and Trust -->
+      <section id="verification-trust" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">Verification and Trust System</h2>
+
+            <div class="bg-warm rounded-lg p-8 mb-12">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">Multi-Layered Verification Model</h3>
+              <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                  <div class="bg-sage/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-check text-primary text-xl"></i>
+                  </div>
+                  <h4 class="font-semibold mb-2">On-the-Ground</h4>
+                  <p class="text-sm text-gray-600">Local agents verify farmer identity and practices</p>
+                </div>
+                <div class="text-center">
+                  <div class="bg-accent/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-satellite text-accent text-xl"></i>
+                  </div>
+                  <h4 class="font-semibold mb-2">Remote Sensing</h4>
+                  <p class="text-sm text-gray-600">Satellite and drone imagery for land monitoring</p>
+                </div>
+                <div class="text-center">
+                  <div class="bg-earth/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-stamp text-earth text-xl"></i>
+                  </div>
+                  <h4 class="font-semibold mb-2">Third-Party Audits</h4>
+                  <p class="text-sm text-gray-600">Independent verification of compliance standards</p>
+                </div>
+                <div class="text-center">
+                  <div class="bg-primary/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-link text-primary text-xl"></i>
+                  </div>
+                  <h4 class="font-semibold mb-2">Immutable Records</h4>
+                  <p class="text-sm text-gray-600">Blockchain-secured tamper-proof history</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-sage/20 rounded-lg overflow-hidden mb-12">
+              <table class="w-full">
+                <thead class="bg-sage/10">
+                  <tr>
+                    <th class="px-6 py-4 text-left font-serif font-bold text-primary">Verification Layer</th>
+                    <th class="px-6 py-4 text-left font-serif font-bold text-primary">Method</th>
+                    <th class="px-6 py-4 text-left font-serif font-bold text-primary">Key Function</th>
+                    <th class="px-6 py-4 text-left font-serif font-bold text-primary">Technology Used</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-sage/10">
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">Layer 1</td>
+                    <td class="px-6 py-4 font-semibold">On-the-Ground Validation</td>
+                    <td class="px-6 py-4">Local agents verify farmer identity, farm boundaries, and farming practices</td>
+                    <td class="px-6 py-4">Offline-first mobile app, GPS, photo capture</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">Layer 2</td>
+                    <td class="px-6 py-4 font-semibold">Remote Sensing</td>
+                    <td class="px-6 py-4">Satellite and drone imagery monitor land use, detect deforestation, and assess crop health</td>
+                    <td class="px-6 py-4">Satellite imagery (e.g., Sentinel-2), drone imagery, NDVI analysis</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">Layer 3</td>
+                    <td class="px-6 py-4 font-semibold">Third-Party Audits</td>
+                    <td class="px-6 py-4">Independent auditors and certification bodies verify compliance with specific standards</td>
+                    <td class="px-6 py-4">Integrated audit platforms, digital checklists</td>
+                  </tr>
+                  <tr>
+                    <td class="px-6 py-4 font-semibold">Layer 4</td>
+                    <td class="px-6 py-4 font-semibold">Immutable Records</td>
+                    <td class="px-6 py-4">All verified data is recorded on a blockchain to create a tamper-proof and auditable history</td>
+                    <td class="px-6 py-4">Private, permissioned blockchain (e.g., Hyperledger Fabric)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-sage/10 p-6 rounded-lg">
+                <h3 class="font-serif text-xl font-bold text-primary mb-4">
+                  <i class="fas fa-robot mr-2"></i>Automated Data Capture
+                </h3>
+                <p class="text-gray-700 mb-4">Minimizing manual input through automated systems and objective data sources:</p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                  <li>• IoT sensors for environmental monitoring</li>
+                  <li>• GPS-based farm boundary mapping</li>
+                  <li>• <a href="#citation-34" class="citation-link">Satellite imagery analysis</a> for land use verification</li>
+                  <li>• Machine learning for pattern recognition</li>
+                </ul>
+              </div>
+              <div class="bg-accent/10 p-6 rounded-lg">
+                <h3 class="font-serif text-xl font-bold text-accent mb-4">
+                  <i class="fas fa-shield-alt mr-2"></i>Data Integrity Protection
+                </h3>
+                <p class="text-gray-700 mb-4">Ensuring trust through immutable records and transparent verification:</p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                  <li>• Blockchain-secured tamper-proof records</li>
+                  <li>• Time-stamped transaction history</li>
+                  <li>• Multi-layered verification cross-validation</li>
+                  <li>• Transparent buyer access to verified data</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inclusion and Impact -->
+      <section id="inclusion-impact" class="py-16 bg-sage/5">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">Inclusion and Impact Strategy</h2>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-primary mb-4">
+                  <i class="fas fa-users mr-2"></i>Equitable Participation
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="font-semibold mb-2">Group Certification Models</h4>
+                    <p class="text-sm text-gray-700">Aggregating farmers into cooperatives to spread certification costs and strengthen bargaining power.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold mb-2">Training Programs</h4>
+                    <p class="text-sm text-gray-700">Comprehensive capacity building delivered by local verification agents in local languages.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold mb-2">Market Access</h4>
+                    <p class="text-sm text-gray-700">Direct connections to premium buyers and marketplace features for fairer pricing.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-accent mb-4">
+                  <i class="fas fa-chart-line mr-2"></i>Economic Impact
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="font-semibold mb-2">Income Increase</h4>
+                    <p class="text-sm text-gray-700">Projected <strong>20-40% income increase</strong> for farmers within first three years through premium market access.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold mb-2">Job Creation</h4>
+                    <p class="text-sm text-gray-700">Employment opportunities for local verification agents and cooperative staff.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold mb-2">Financial Inclusion</h4>
+                    <p class="text-sm text-gray-700">Reputation-based access to credit, insurance, and financial services.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-earth mb-4">
+                  <i class="fas fa-leaf mr-2"></i>Environmental Impact
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <h4 class="font-semibold mb-2">Sustainable Practices</h4>
+                    <p class="text-sm text-gray-700">Incentivizing agroforestry, soil conservation, and integrated pest management.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold mb-2">Deforestation Monitoring</h4>
+                    <p class="text-sm text-gray-700">Satellite-based monitoring to ensure compliance with EUDR requirements.</p>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold mb-2">Climate Adaptation</h4>
+                    <p class="text-sm text-gray-700">Promoting climate-smart agriculture and resilient farming systems.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-8">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">Impact Projections by Year 5</h3>
+              <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-primary mb-2">800,000+</div>
+                  <div class="text-sm text-gray-600">Farmers Onboarded</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-accent mb-2">700,000+</div>
+                  <div class="text-sm text-gray-600">Tons Traced</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-earth mb-2">20-40%</div>
+                  <div class="text-sm text-gray-600">Farmer Income Increase</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-primary mb-2">100+</div>
+                  <div class="text-sm text-gray-600">Premium Buyers</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Risk Analysis -->
+      <section id="risk-analysis" class="py-16 bg-white">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">Risk Analysis and Mitigation</h2>
+
+            <div class="grid md:grid-cols-2 gap-12 mb-12">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-accent mb-6">Key Risks</h3>
+                <div class="space-y-6">
+                  <div class="bg-red-50 border-l-4 border-red-400 p-4">
+                    <h4 class="font-semibold text-red-800 mb-2">Technology Adoption</h4>
+                    <p class="text-red-700 text-sm">Low digital literacy among smallholder farmers and resistance to new technologies.</p>
+                  </div>
+                  <div class="bg-orange-50 border-l-4 border-orange-400 p-4">
+                    <h4 class="font-semibold text-orange-800 mb-2">Supply Chain Disruptions</h4>
+                    <p class="text-orange-700 text-sm">Poor infrastructure, political instability, and extreme weather affecting operations.</p>
+                  </div>
+                  <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                    <h4 class="font-semibold text-yellow-800 mb-2">Regulatory Changes</h4>
+                    <p class="text-yellow-700 text-sm">Sudden policy shifts affecting data privacy, trade, or traceability requirements.</p>
+                  </div>
+                  <div class="bg-blue-50 border-l-4 border-blue-400 p-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">Market Adoption</h4>
+                    <p class="text-blue-700 text-sm">Slow adoption by premium buyers or reluctance to pay for traceability services.</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-primary mb-6">Mitigation Strategies</h3>
+                <div class="space-y-6">
+                  <div class="bg-green-50 border-l-4 border-green-400 p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">Phased Rollout</h4>
+                    <p class="text-green-700 text-sm">Gradual expansion with continuous user feedback and iterative platform refinement.</p>
+                  </div>
+                  <div class="bg-green-50 border-l-4 border-green-400 p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">Diversified Portfolio</h4>
+                    <p class="text-green-700 text-sm">Multiple crops and countries to reduce exposure to single market risks.</p>
+                  </div>
+                  <div class="bg-green-50 border-l-4 border-green-400 p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">Strong Partnerships</h4>
+                    <p class="text-green-700 text-sm">Government and industry collaborations for regulatory alignment and market access.</p>
+                  </div>
+                  <div class="bg-green-50 border-l-4 border-green-400 p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">User-Centric Design</h4>
+                    <p class="text-green-700 text-sm">Offline-first technology and community-based models for inclusive access.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-warm rounded-lg p-8">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">Risk Management Framework</h3>
+              <div class="grid md:grid-cols-3 gap-6">
+                <div>
+                  <h4 class="font-semibold text-lg mb-3 text-accent">Technical Resilience</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• Offline-first architecture</li>
+                    <li>• Multi-layered verification</li>
+                    <li>• Regular security audits</li>
+                    <li>• Scalable cloud infrastructure</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg mb-3 text-accent">Operational Excellence</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• Local agent training programs</li>
+                    <li>• Quality assurance processes</li>
+                    <li>• Contingency planning</li>
+                    <li>• Performance monitoring</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg mb-3 text-accent">Strategic Partnerships</h4>
+                  <ul class="text-sm text-gray-700 space-y-1">
+                    <li>• Government alignment</li>
+                    <li>• Industry collaboration</li>
+                    <li>• DFI support mechanisms</li>
+                    <li>• Community engagement</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Financial Projections -->
+      <section id="financial-projections" class="py-16 bg-sage/5">
+        <div class="container mx-auto px-8">
+          <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-4xl font-bold text-primary mb-12">Financial Projections and Funding Roadmap</h2>
+
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-12">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">5-Year Financial Projections</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-sage/10">
+                    <tr>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Metric</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Year 1</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Year 2</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Year 3</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Year 4</th>
+                      <th class="px-6 py-4 text-left font-serif font-bold text-primary">Year 5</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-sage/10">
+                    <tr>
+                      <td class="px-6 py-4 font-semibold">Revenue</td>
+                      <td class="px-6 py-4">$0.5M</td>
+                      <td class="px-6 py-4">$3.5M</td>
+                      <td class="px-6 py-4">$12.0M</td>
+                      <td class="px-6 py-4">$35.0M</td>
+                      <td class="px-6 py-4">$75.0M</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 font-semibold">Gross Profit</td>
+                      <td class="px-6 py-4 text-red-600">($2.0M)</td>
+                      <td class="px-6 py-4 text-red-600">($1.0M)</td>
+                      <td class="px-6 py-4">$5.0M</td>
+                      <td class="px-6 py-4">$20.0M</td>
+                      <td class="px-6 py-4">$50.0M</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 font-semibold">Net Profit</td>
+                      <td class="px-6 py-4 text-red-600">($5.0M)</td>
+                      <td class="px-6 py-4 text-red-600">($4.0M)</td>
+                      <td class="px-6 py-4 text-red-600">($1.0M)</td>
+                      <td class="px-6 py-4">$8.0M</td>
+                      <td class="px-6 py-4">$25.0M</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 font-semibold">Farmers Onboarded</td>
+                      <td class="px-6 py-4">10,000</td>
+                      <td class="px-6 py-4">50,000</td>
+                      <td class="px-6 py-4">150,000</td>
+                      <td class="px-6 py-4">400,000</td>
+                      <td class="px-6 py-4">800,000</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 font-semibold">Tons Traced</td>
+                      <td class="px-6 py-4">5,000</td>
+                      <td class="px-6 py-4">30,000</td>
+                      <td class="px-6 py-4">100,000</td>
+                      <td class="px-6 py-4">300,000</td>
+                      <td class="px-6 py-4">700,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-accent mb-4">
+                  <i class="fas fa-money-bill-wave mr-2"></i>Funding Requirements
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <div class="text-2xl font-bold text-accent">$15-25M</div>
+                    <div class="text-sm text-gray-600">Initial Seed/Series A Target</div>
+                  </div>
+                  <div class="text-sm text-gray-700">
+                    <strong>Use of Capital:</strong>
+                    <ul class="mt-2 space-y-1">
+                      <li>• 40% Platform Development</li>
+                      <li>• 30% Team Building</li>
+                      <li>• 30% Operations &amp; Market Entry</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="font-serif text-xl font-bold text-primary mb-4">
+                  <i class="fas fa-handshake mr-2"></i>Target Investors
+                </h3>
+                <div class="space-y-4">
+                  <div>
+                    <div class="font-semibold">Development Finance Institutions</div>
+                    <div class="text-sm text-gray-600">FMO, GIZ, UNDP, IFC</div>
+                  </div>
+                  <div>
+                    <div class="font-semibold">Impact Investors &amp; VC Funds</div>
+                    <div class="text-sm text-gray-600">Acumen, Omidyar Network</div>
+                  </div>
+                  <div>
+                    <div class="font-semibold">Strategic Corporate Partners</div>
+                    <div class="text-sm text-gray-600">Major food &amp; beverage companies</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-primary/5 border border-primary/20 rounded-lg p-8">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6">Key Milestones &amp; Exit Strategy</h3>
+              <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 class="font-semibold text-lg mb-4 text-accent">Phase Milestones</h4>
+                  <div class="space-y-3 text-sm">
+                    <div class="flex items-start space-x-2">
+                      <div class="text-green-600 mt-1">✓</div>
+                      <div>
+                        <strong>Phase 1:</strong> 10,000 farmers, 5 premium buyers, break-even unit economics
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-2">
+                      <div class="text-yellow-600 mt-1">⏳</div>
+                      <div>
+                        <strong>Phase 2:</strong> 150,000 farmers, 25 buyers, positive gross profit
+                      </div>
+                    </div>
+                    <div class="flex items-start space-x-2">
+                      <div class="text-gray-400 mt-1">○</div>
+                      <div>
+                        <strong>Phase 3:</strong> 800,000+ farmers, 100+ buyers, net profitability
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg mb-4 text-accent">Long-Term Vision</h4>
+                  <p class="text-gray-700 mb-4">
+                    Become the <strong>&#34;Bloomberg Terminal&#34; for African agriculture</strong> - the indispensable platform for agricultural trade across the continent.
+                  </p>
+                  <div class="space-y-2 text-sm text-gray-600">
+                    <div>• Strategic acquisition by global agribusiness</div>
+                    <div>• Initial Public Offering (IPO)</div>
+                    <div>• Continued independence with social mission</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Citations Section -->
+      <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-8">
+          <div class="max-w-4xl mx-auto">
+            <h3 class="font-serif text-2xl font-bold text-primary mb-6">References</h3>
+            <div class="text-sm space-y-2 text-gray-700">
+              <div id="citation-34">
+                <strong>[34]</strong> FAO. <a href="https://www.fao.org/geospatial/news/news-detail/u.n.-mappers-volunteers-added-8-500-km-of-waterways-and-1-600-km--of-farmland-to-openstreetmap-in-mauritania/en" class="citation-link" target="_blank">U.N. Mappers volunteers added 8,500 km of waterways and 1,600 km² of farmland to OpenStreetMap in Mauritania</a>
+              </div>
+              <div id="citation-86">
+                <strong>[86]</strong> Science Open. <a href="https://www.sciopen.com/article/10.26599/TST.2022.9010030" class="citation-link" target="_blank">Blockchain Technology for Agricultural Traceability</a>
+              </div>
+              <div id="citation-87">
+                <strong>[87]</strong> Quality Chain. <a href="https://blog.qualitychain.ch/en/tracking-your-products-with-blockchain-how-to-do-it-what-it-takes-how-much-it-costs-2021/" class="citation-link" target="_blank">Tracking your products with blockchain: How to do it, what it takes, how much it costs</a>
+              </div>
+              <div id="citation-110">
+                <strong>[110]</strong> World Economic Forum. <a href="https://www3.weforum.org/docs/WEF_Traceability_in_food_value_chains_Digital.pdf" class="citation-link" target="_blank">Traceability in Food Value Chains</a>
+              </div>
+              <div id="citation-113">
+                <strong>[113]</strong> Agritech Digest. <a href="https://agritechdigest.com/key-export-crops-producer-statistics-in-africa/" class="citation-link" target="_blank">Key Export Crops &amp; Producer Statistics in Africa</a>
+              </div>
+              <div id="citation-122">
+                <strong>[122]</strong> Journal of Research. <a href="https://jofresearch.com/index.php/ABAARJ/article/view/159" class="citation-link" target="_blank">Blockchain Applications in Agricultural Traceability</a>
+              </div>
+              <div id="citation-129">
+                <strong>[129]</strong> Global Resilience Partnership. <a href="https://www.globalresiliencepartnership.org/rain-3-winners-10-initiatives-transforming-agriculture-in-east-africa/" class="citation-link" target="_blank">10 Initiatives Transforming Agriculture in East Africa</a>
+              </div>
+              <div id="citation-130">
+                <strong>[130]</strong> Smart Africa. <a href="https://smartafrica.org/wp-content/uploads/2023/11/71613-continental-agritech-blueprint-eng.pdf" class="citation-link" target="_blank">Continental Agritech Blueprint</a>
+              </div>
+              <div id="citation-131">
+                <strong>[131]</strong> Kilimo Kwanza. <a href="https://kilimokwanza.org/digital-agriculture-in-africa-are-there-any-real-solutions/" class="citation-link" target="_blank">Digital Agriculture in Africa: Are There Any Real Solutions?</a>
+              </div>
+              <div id="citation-134">
+                <strong>[134]</strong> TraceX. <a href="https://tracextech.com/east-african-tea-traceability-resilience/" class="citation-link" target="_blank">East African Tea Traceability &amp; Resilience</a>
+              </div>
+              <div id="citation-136">
+                <strong>[136]</strong> Farmily. <a href="https://www.farmily.africa/about" class="citation-link" target="_blank">About Farmily Africa</a>
+              </div>
+              <div id="citation-139">
+                <strong>[139]</strong> MDPI. <a href="https://www.mdpi.com/2673-7590/4/3/37" class="citation-link" target="_blank">Smallholder Farmers and Digital Traceability</a>
+              </div>
+              <div id="citation-142">
+                <strong>[142]</strong> Sustainable Supply Chains. <a href="https://www.sustainable-supply-chains.org/news/ethiopia-shows-the-world-how-traceability-can-protect-forests-and-the-future-of-coffee/" class="citation-link" target="_blank">Ethiopia Shows How Traceability Can Protect Forests</a>
+              </div>
+              <div id="citation-143">
+                <strong>[143]</strong> TraceX. <a href="https://tracextech.com/eudr-dds/coffee-supply-chain-ethiopia/" class="citation-link" target="_blank">Coffee Supply Chain in Ethiopia</a>
+              </div>
+              <div id="citation-148">
+                <strong>[148]</strong> BirrMetrics. <a href="https://birrmetrics.com/ethiopia-intensifies-preparations-for-eu-deforestation-law-compliance/" class="citation-link" target="_blank">Ethiopia Intensifies Preparations for EU Deforestation Law Compliance</a>
+              </div>
+              <div id="citation-149">
+                <strong>[149]</strong> Ethiopian Monitor. <a href="https://ethiopianmonitor.com/2025/08/13/ethiopia-steps-up-efforts-to-meet-eudr-requirements-for-coffee-export/" class="citation-link" target="_blank">Ethiopia Steps Up Efforts to Meet EUDR Requirements</a>
+              </div>
+              <div id="citation-150">
+                <strong>[150]</strong> Ethiopian Ministry of Finance. <a href="https://www.mofed.gov.et/blog/ethiopia-accelerates-efforts-to-ensure-eu-deforestation-regulation-compliance-for-coffee-exports/" class="citation-link" target="_blank">Ethiopia Accelerates EUDR Compliance Efforts</a>
+              </div>
+              <div id="citation-151">
+                <strong>[151]</strong> Coffee Geography. <a href="https://coffeegeography.com/2025/10/07/ethiopia-forges-ahead-with-national-strategy-for-eu-coffee-market-compliance/" class="citation-link" target="_blank">Ethiopia Forges Ahead with National Strategy</a>
+              </div>
+              <div id="citation-153">
+                <strong>[153]</strong> Development Aid. <a href="https://www.developmentaid.org/news-stream/post/170161/dfi-files-fmo-the-dutch-development-bank" class="citation-link" target="_blank">DFI Files: FMO The Dutch Development Bank</a>
+              </div>
+              <div id="citation-154">
+                <strong>[154]</strong> DFCD. <a href="https://www.thedfcd.com/" class="citation-link" target="_blank">Dutch Fund for Climate and Development</a>
+              </div>
+              <div id="citation-155">
+                <strong>[155]</strong> REGMIFA. <a href="https://regmifa.com/fmo-strengthens-partnership-with-regmifa-to-empower-african-enterprises-and-enhance-financial-inclusion/" class="citation-link" target="_blank">FMO Strengthens Partnership with REGMIFA</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+        // Initialize Mermaid with enhanced configuration
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                // Primary nodes - high contrast
+                primaryColor: '#2D5016',
+                primaryTextColor: '#ffffff',
+                primaryBorderColor: '#1a2f0a',
+                
+                // Secondary nodes - high contrast
+                secondaryColor: '#8B4513',
+                secondaryTextColor: '#ffffff',
+                secondaryBorderColor: '#5a2e0d',
+                
+                // Tertiary nodes - good contrast
+                tertiaryColor: '#9CAF88',
+                tertiaryTextColor: '#1f2937',
+                tertiaryBorderColor: '#7a8f6a',
+                
+                // Additional colors for better contrast
+                primaryColorLight: '#4a7c2a',
+                primaryColorDark: '#1a2f0a',
+                
+                // Lines and edges
+                lineColor: '#4b5563',
+                edgeLabelBackground: '#ffffff',
+                
+                // Background
+                background: '#ffffff',
+                mainBkg: '#ffffff',
+                
+                // Node backgrounds with good contrast
+                nodeBkg: '#ffffff',
+                nodeTextColor: '#1f2937',
+                
+                // Specific color mappings for different node types
+                cScale0: '#2D5016',  // Dark green - white text
+                cScale1: '#8B4513',  // Saddle brown - white text  
+                cScale2: '#4A90E2',  // Steel blue - white text
+                cScale3: '#9CAF88',  // Sage green - dark text
+                cScale4: '#8B7355',  // Earth brown - white text
+                cScale5: '#4a7c2a',  // Medium green - white text
+                cScale6: '#5a2e0d',  // Dark brown - white text
+                cScale7: '#7a8f6a',  // Medium sage - dark text
+                
+                // Ensure text contrast for all colors
+                cScaleLabel0: '#ffffff',
+                cScaleLabel1: '#ffffff',
+                cScaleLabel2: '#ffffff',
+                cScaleLabel3: '#1f2937',
+                cScaleLabel4: '#ffffff',
+                cScaleLabel5: '#ffffff',
+                cScaleLabel6: '#ffffff',
+                cScaleLabel7: '#1f2937'
+            },
+            flowchart: {
+                useMaxWidth: false,
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 20,
+                nodeSpacing: 50,
+                rankSpacing: 80,
+                diagramPadding: 20
+            },
+            fontFamily: 'Inter, sans-serif',
+            fontSize: 13,
+            fontWeight: 600
+        });
+
+        // Initialize Mermaid Controls for zoom and pan
+        function initializeMermaidControls() {
+            const containers = document.querySelectorAll('.mermaid-container');
+
+            containers.forEach(container => {
+            const mermaidElement = container.querySelector('.mermaid');
+            let scale = 1;
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            // 触摸相关状态
+            let isTouch = false;
+            let touchStartTime = 0;
+            let initialDistance = 0;
+            let initialScale = 1;
+            let isPinching = false;
+
+            // Zoom controls
+            const zoomInBtn = container.querySelector('.zoom-in');
+            const zoomOutBtn = container.querySelector('.zoom-out');
+            const resetBtn = container.querySelector('.reset-zoom');
+            const fullscreenBtn = container.querySelector('.fullscreen');
+
+            function updateTransform() {
+                mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+                if (scale > 1) {
+                container.classList.add('zoomed');
+                } else {
+                container.classList.remove('zoomed');
+                }
+
+                mermaidElement.style.cursor = isDragging ? 'grabbing' : 'grab';
+            }
+
+            if (zoomInBtn) {
+                zoomInBtn.addEventListener('click', () => {
+                scale = Math.min(scale * 1.25, 4);
+                updateTransform();
+                });
+            }
+
+            if (zoomOutBtn) {
+                zoomOutBtn.addEventListener('click', () => {
+                scale = Math.max(scale / 1.25, 0.3);
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                scale = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+                });
+            }
+
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', () => {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) {
+                    container.msRequestFullscreen();
+                }
+                });
+            }
+
+            // Mouse Events
+            mermaidElement.addEventListener('mousedown', (e) => {
+                if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                mermaidElement.style.cursor = 'grabbing';
+                updateTransform();
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && !isTouch) {
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            // 获取两点之间的距离
+            function getTouchDistance(touch1, touch2) {
+                return Math.hypot(
+                touch2.clientX - touch1.clientX,
+                touch2.clientY - touch1.clientY
+                );
+            }
+
+            // Touch Events - 触摸事件处理
+            mermaidElement.addEventListener('touchstart', (e) => {
+                isTouch = true;
+                touchStartTime = Date.now();
+
+                if (e.touches.length === 1) {
+                // 单指拖动
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+
+                } else if (e.touches.length === 2) {
+                // 双指缩放
+                isPinching = true;
+                isDragging = false;
+
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                initialDistance = getTouchDistance(touch1, touch2);
+                initialScale = scale;
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && isDragging && !isPinching) {
+                // 单指拖动
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+
+                } else if (e.touches.length === 2 && isPinching) {
+                // 双指缩放
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDistance = getTouchDistance(touch1, touch2);
+
+                if (initialDistance > 0) {
+                    const newScale = Math.min(Math.max(
+                    initialScale * (currentDistance / initialDistance),
+                    0.3
+                    ), 4);
+                    scale = newScale;
+                    updateTransform();
+                }
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchend', (e) => {
+                // 重置状态
+                if (e.touches.length === 0) {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                // 延迟重置isTouch，避免鼠标事件立即触发
+                setTimeout(() => {
+                    isTouch = false;
+                }, 100);
+                } else if (e.touches.length === 1 && isPinching) {
+                // 从双指变为单指，切换为拖动模式
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+                }
+
+                updateTransform();
+            });
+
+            mermaidElement.addEventListener('touchcancel', (e) => {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                setTimeout(() => {
+                isTouch = false;
+                }, 100);
+
+                updateTransform();
+            });
+
+            // Enhanced wheel zoom with better center point handling
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const delta = e.deltaY > 0 ? 0.9 : 1.1;
+                const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+                // Adjust translation to zoom towards center
+                if (newScale !== scale) {
+                const scaleDiff = newScale / scale;
+                translateX = translateX * scaleDiff;
+                translateY = translateY * scaleDiff;
+                scale = newScale;
+
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+
+                updateTransform();
+                }
+            });
+
+            // Initialize display
+            updateTransform();
+            });
+        }
+
+        // Initialize the controls when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMermaidControls();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add active class to TOC links based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const tocLinks = document.querySelectorAll('.toc-fixed a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            tocLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-semibold');
+                link.classList.add('text-gray-700');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.remove('text-gray-700');
+                    link.classList.add('text-primary', 'font-semibold');
+                }
+            });
+        });
+    </script>
+  
+
+</body></html>
